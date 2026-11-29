@@ -5,12 +5,13 @@
   var barra = quadro.querySelector("input");
   var esquerda = quadro.querySelector(".rotulo.esquerda");
   var direita = quadro.querySelector(".rotulo.direita");
-  var arrastando = false, animacao = 0;
+  var arrastando = false, animacao = 0, toque = null;
 
   function mostrar(v) {
     v = Math.max(0, Math.min(100, v));
     quadro.style.setProperty("--corte", v + "%");
     barra.value = v;
+    barra.setAttribute("aria-valuetext", Math.round(v) + "% antes, " + (100 - Math.round(v)) + "% depois");
     esquerda.style.opacity = v < 14 ? 0 : 1;
     direita.style.opacity = v > 86 ? 0 : 1;
   }
@@ -19,11 +20,29 @@
     var r = quadro.getBoundingClientRect();
     mostrar((e.clientX - r.left) / r.width * 100);
   }
+  function comecar(e) {
+    parar(); arrastando = true; toque = null;
+    try { quadro.setPointerCapture(e.pointerId); } catch (erro) {}
+    noPonteiro(e);
+  }
+  function soltar() { arrastando = false; toque = null; }
   quadro.addEventListener("pointerdown", function (e) {
-    parar(); arrastando = true; quadro.setPointerCapture(e.pointerId); noPonteiro(e);
+    // no dedo, espera o gesto: rolar a página não deve mover a linha
+    if (e.pointerType === "touch") toque = { x: e.clientX, y: e.clientY };
+    else comecar(e);
   });
-  quadro.addEventListener("pointermove", function (e) { if (arrastando) noPonteiro(e); });
-  ["pointerup", "pointercancel"].forEach(function (n) { quadro.addEventListener(n, function () { arrastando = false; }); });
+  quadro.addEventListener("pointermove", function (e) {
+    if (arrastando) return noPonteiro(e);
+    if (!toque) return;
+    var dx = Math.abs(e.clientX - toque.x), dy = Math.abs(e.clientY - toque.y);
+    if (dx > 6 && dx > dy) comecar(e);
+  });
+  quadro.addEventListener("pointerup", function (e) {
+    // um toque simples leva a linha até o dedo
+    if (toque && Math.abs(e.clientX - toque.x) < 10 && Math.abs(e.clientY - toque.y) < 10) { parar(); noPonteiro(e); }
+    soltar();
+  });
+  ["pointercancel", "lostpointercapture"].forEach(function (n) { quadro.addEventListener(n, soltar); });
   barra.addEventListener("input", function () { parar(); mostrar(Number(barra.value)); });
 
   // toda vez que o sorriso volta a aparecer, a linha desliza para mostrar a diferença

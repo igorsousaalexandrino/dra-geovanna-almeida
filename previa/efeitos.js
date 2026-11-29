@@ -29,6 +29,30 @@ if ("IntersectionObserver" in window) {
 var topo = document.querySelector(".topo");
 var fundos = document.querySelectorAll("[data-paralaxe]");
 var esperando = false;
+
+// Menu das telas menores
+var menuBotao = document.querySelector(".menu-botao");
+function menu(abrir) {
+  topo.classList.toggle("aberto", abrir);
+  menuBotao.setAttribute("aria-expanded", abrir);
+}
+menuBotao.addEventListener("click", function () { menu(!topo.classList.contains("aberto")); });
+topo.querySelector("nav").addEventListener("click", function (e) { if (e.target.closest("a")) menu(false); });
+document.addEventListener("keydown", function (e) {
+  if (e.key === "Escape" && topo.classList.contains("aberto")) { menu(false); menuBotao.focus(); }
+});
+document.addEventListener("pointerdown", function (e) { if (!topo.contains(e.target)) menu(false); });
+topo.addEventListener("focusout", function (e) { if (e.relatedTarget && !topo.contains(e.relatedTarget)) menu(false); });
+window.matchMedia("(min-width: 921px)").addEventListener("change", function () { menu(false); });
+
+// Fundos em movimento só trabalham quando estão perto da tela
+if ("IntersectionObserver" in window) {
+  var descanso = new IntersectionObserver(function (vistos) {
+    vistos.forEach(function (v) { v.target.classList.toggle("fora", !v.isIntersecting); });
+  }, { rootMargin: "200px 0px" });
+  document.querySelectorAll(".caminho, .respiro, .contato").forEach(function (s) { descanso.observe(s); });
+}
+
 function rolar() {
   esperando = false;
   topo.classList.toggle("rolou", window.scrollY > 30);

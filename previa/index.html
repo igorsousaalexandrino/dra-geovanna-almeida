@@ -7,10 +7,22 @@
 <title>Dra. Geovanna Almeida · Cirurgiã-dentista · CRO-DF 18218</title>
 <meta name="description" content="Dra. Geovanna Almeida, cirurgiã-dentista (CRO-DF 18218). Clareamento dental com avaliação, acompanhamento e orientações de cuidado.">
 <meta name="theme-color" content="#3a2420">
+<link rel="icon" href="img/icone.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="img/icone-180.png">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:url" content="https://igorsousaalexandrino.github.io/dra-geovanna-almeida/previa/">
+<meta property="og:title" content="Dra. Geovanna Almeida · Cirurgiã-dentista · CRO-DF 18218">
+<meta property="og:description" content="Clareamento dental com avaliação, acompanhamento e orientações de cuidado.">
+<meta property="og:image" content="https://igorsousaalexandrino.github.io/dra-geovanna-almeida/previa/img/compartilhar.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Dra. Geovanna Almeida sorrindo, de jaleco">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..600;1,9..144,300..500&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap">
-<link rel="stylesheet" href="estilo.css?v=13">
+<link rel="stylesheet" href="estilo.css?v=16">
 <script>document.documentElement.classList.add("js");</script>
 </head>
 <body>
@@ -20,9 +32,10 @@
 <header class="topo">
   <a class="marca" href="#inicio">
     <strong>Geovanna Almeida</strong>
-    <small>Cirurgiã-dentista · CRO-DF 18218</small>
+    <small>Cirurgiã-dentista · <span>CRO-DF 18218</span></small>
   </a>
-  <nav aria-label="Seções do site">
+  <button class="menu-botao" type="button" aria-expanded="false" aria-controls="menu" aria-label="Menu"><span></span></button>
+  <nav id="menu" aria-label="Seções do site">
     <a href="#sobre">Sobre</a>
     <a href="#clareamento">Clareamento</a>
     <a href="#cuidados">Cuidados</a>
@@ -78,7 +91,7 @@
   <div class="caixa">
     <div class="titulo-centro surge">
       <h2>O caminho até o seu <em>novo sorriso</em></h2>
-      <p>Quatro momentos, todos com acompanhamento da dentista.</p>
+      <p>Quatro momentos, todos com o meu acompanhamento.</p>
     </div>
     <ol class="linha">
       <li class="surge"><span>1</span><div><h3>A gente se conhece</h3><p>Na avaliação, analisamos a saúde dos seus dentes e gengivas.</p></div></li>
@@ -102,11 +115,11 @@
     </div>
     <figure class="palco surge">
       <div class="comparador">
-        <img src="img/sorriso-depois.jpg?v=13" width="1400" height="690" loading="lazy" draggable="false" alt="Sorriso com os dentes mais claros (simulação digital do depois)">
-        <img class="antes" src="img/sorriso-antes.jpg?v=13" width="1400" height="690" loading="lazy" draggable="false" alt="O mesmo sorriso com os dentes amarelados (simulação digital do antes)">
+        <img src="img/sorriso-depois.jpg?v=14" width="1400" height="690" loading="lazy" draggable="false" alt="Sorriso com os dentes mais claros (simulação digital do depois)">
+        <img class="antes" src="img/sorriso-antes.jpg?v=14" width="1400" height="690" loading="lazy" draggable="false" alt="O mesmo sorriso com os dentes amarelados (simulação digital do antes)">
         <span class="rotulo esquerda" aria-hidden="true">Antes</span>
         <span class="rotulo direita" aria-hidden="true">Depois</span>
-        <input type="range" min="0" max="100" value="50" step="0.5" aria-label="Arraste para comparar o antes e o depois">
+        <input type="range" min="0" max="100" value="50" step="5" aria-label="Comparar o antes e o depois">
         <span class="divisor" aria-hidden="true"><i></i></span>
       </div>
       <figcaption>Arraste a linha para comparar. Simulação digital sobre uma única foto, apenas ilustrativa: não representa um resultado obtido nem garante uma cor.</figcaption>
@@ -132,7 +145,7 @@
 <section class="duvidas" id="duvidas">
   <div class="caixa estreita">
     <h2 class="surge">Ficou com alguma <em>dúvida?</em></h2>
-    <details class="surge"><summary>O clareamento causa sensibilidade?</summary><p>Uma sensibilidade leve e passageira pode acontecer. Se for necessário, a dentista pode indicar um dessensibilizante e a aplicação de flúor.</p></details>
+    <details class="surge"><summary>O clareamento causa sensibilidade?</summary><p>Uma sensibilidade leve e passageira pode acontecer. Se for necessário, posso indicar um dessensibilizante e a aplicação de flúor.</p></details>
     <details class="surge"><summary>Restaurações e facetas também clareiam?</summary><p>Não. Restaurações, facetas, coroas e próteses não clareiam e podem ficar com cor diferente dos dentes clareados.</p></details>
     <details class="surge"><summary>O resultado dura para sempre?</summary><p>A cor pode voltar parcialmente com o tempo, e pode ser necessária uma manutenção. Os hábitos do dia a dia influenciam.</p></details>
     <details class="surge"><summary>Quem está grávida ou amamentando pode fazer?</summary><p>Em regra, gestação e lactação adiam o tratamento. A avaliação define o melhor momento.</p></details>
@@ -167,7 +180,7 @@
   <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 0 0-7.7 13.6L3 21l4.5-1.2A9 9 0 1 0 12 3Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M9 8.4c.3-.3.8-.3 1 .1l.8 1.8c.1.3-.4.9-.6 1.1.7 1.4 1.8 2.4 3.2 3 .3-.3.8-1 1.1-.9l1.7.8c.3.2.2.9-.1 1.3-.6.8-1.8 1-2.8.7-2.7-.8-4.7-2.9-5.4-5-.3-1.1.2-2.1 1.1-2.9Z" fill="currentColor"/></svg>
 </a>
 
-<script src="efeitos.js?v=13"></script>
-<script src="comparador.js?v=13"></script>
+<script src="efeitos.js?v=14"></script>
+<script src="comparador.js?v=14"></script>
 </body>
 </html>
